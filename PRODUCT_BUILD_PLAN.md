@@ -1,56 +1,27 @@
-# DentScope — product build sequence
+# DentScope 0.3 — Interactive US-market product demonstration
 
-## Product target
-A dentist-facing clinical intelligence workspace for US independent dental practices and small groups. The initial sellable workflow is **radiograph review + clinician-confirmed findings + structured encounter note**, not a replacement for the practice-management system.
+## Demo objective
+Let a US dental practice prospect experience a coherent sample workflow from patient worklist through consultation, imaging review, tooth context, clinician review and an editable note.
 
-## Build tracks
+## Demo capabilities
+- Public landing page with a launch-demo CTA.
+- Synthetic US dental practice workspace and patient records.
+- Complete synthetic encounter with a six-segment sample transcript.
+- Browser-local audio capture gated by a consent checkbox.
+- US Universal tooth chart with interactive tooth and surface selection.
+- Illustrative synthetic bitewing graphic and image import for JPG/PNG/WebP.
+- Explicitly labelled, pre-authored sample findings for a sample case only.
+- Connected Roboflow inference path for user-provided test images when credentials are configured.
+- Finding confirmation/dismissal controls.
+- Structured note draft, editable text, source list and local TXT export.
+- Patient-friendly explanation / patient-view page planned for the next UI iteration.
+- Local batch import workflow for dataset testing.
 
-### Track A — clinical imaging (highest priority)
-- DICOM and common dental image ingestion, original image preservation, image metadata and study grouping.
-- Cornerstone3D viewer with pan, zoom, window/level where applicable, measurements, annotations and keyboard shortcuts.
-- Separate image layers: original, model overlay, clinician annotation.
-- Tooth localization/numbering and lesion segmentation evaluated separately.
-- Every model output records model/version, inference timestamp, confidence, source image and reviewer disposition.
-- Never infer tooth-level affected percentage from a full-image bounding-box area.
+## Important boundaries
+Demo findings are pre-authored illustrative data, not the result of inference and not diagnosis. Uploaded images do not receive simulated findings. A connected model is called only on uploaded images with model credentials configured. The browser microphone recording stays local and is not transcribed. Local image imports are held in browser memory. No real patient data, PHI, or identifiable radiographs should be used.
 
-### Track B — validated dental AI
-- Assemble a legally usable, representative dental radiograph dataset with dentist-labelled ground truth.
-- Split at patient level (not image level) to avoid leakage.
-- Define tooth-level and lesion-level annotation guidelines and inter-rater review.
-- Report sensitivity, specificity, precision, recall, calibration and confidence intervals by tooth, lesion type and image type.
-- External validation across clinics, sensors, image quality and patient populations.
-- Shadow-mode pilot; no autonomous diagnosis or treatment recommendation.
-- Maintain model card, data provenance, versioned evaluation and rollback.
+## Production requirements
+This demo is not HIPAA-ready or a medical device. Before real patient onboarding: implement authentication, organization isolation, secure database and object storage, access controls, audit logs, retention/deletion, backup/incident response, BAAs and vendor review, recording-consent workflows, EHR/PMS integration, DICOM support, external clinical validation, and FDA intended-use/regulatory assessment.
 
-### Track C — encounter intelligence
-- Consent-aware audio capture and transcription service.
-- Speaker/time alignment; clinician correction of transcript.
-- Clinical concepts linked to transcript timestamps and source passages.
-- Structured note draft, editable by provider, with explicit sign-off.
-- No note is signed or written to a legal record automatically.
-
-### Track D — practice onboarding and security
-- Auth, MFA, tenant isolation, RBAC, staff invitations and offboarding.
-- Private object storage, encryption, retention/deletion workflows, signed URLs.
-- Audit events for access, upload, export, annotation, note change and sign-off.
-- Backups, incident response, access review, vulnerability management and vendor BAAs.
-- EHR/PMS integration only after target customer workflow is established.
-
-## Architecture direction
-- Next.js/TypeScript: application and server-side API boundary.
-- Supabase Postgres/Auth/Storage: candidate practice backend; use only after security architecture review and appropriate contractual setup.
-- Cornerstone3D + DICOM image loader: browser imaging foundation.
-- Separate Python inference service (Roboflow Inference or custom PyTorch service): model runtime, versioned separately from UI.
-- Separate transcription worker: WhisperX or an appropriately contracted managed service.
-- Background job queue for inference/transcription; idempotent jobs and retries.
-- Observability without logging image pixels, raw audio or PHI.
-
-## Current implementation status (branch 0.2)
-- Worklist / encounter / local image viewer / local note draft / demo odontogram.
-- Browser-local audio capture with explicit consent checkbox.
-- Research inference endpoint can call a configured Roboflow model; not clinically validated.
-- Supabase schema foundation with RLS and tenant-consistency constraints; front-end is not yet wired to it.
-- No DICOM viewer integration, authentication, persistent storage, transcription, EHR/PMS connection or clinical model validation yet.
-
-## Go-live gates
-Do not onboard real patient data until all security, privacy, regulatory, clinical validation, vendor contracting and operational requirements have been reviewed by qualified counsel, security professionals and clinical leadership. HIPAA compliance is not achieved by using a particular cloud provider or enabling RLS alone.
+## Commercial pilot gate
+Do not market diagnostic accuracy, caries detection performance, clinical outcome improvements, or automated diagnosis until supported by validated evidence and regulatory review. Present the current software as an interactive workflow demonstration only.
