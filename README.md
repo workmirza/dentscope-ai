@@ -43,3 +43,9 @@ npm run dev
 - This is not HIPAA-ready and is not a medical device.
 
 Use only synthetic or appropriately de-identified data in this release. Before a real US practice pilot, implement HIPAA security controls, appropriate BAAs, consent and recording-law workflows, secure retention, access control, audit logs, vendor review, and FDA regulatory assessment for intended functionality and claims.
+
+## Optional Supabase backend foundation
+
+The migration at `supabase/migrations/0001_initial_schema.sql` creates practice workspaces, memberships, patients, encounters, imaging metadata, annotations, clinical notes and audit events with tenant-scoped Row Level Security policies. Apply it only to a dedicated Supabase project after reviewing the policies and signing any required agreements.
+
+This migration is not yet wired to the front-end. The current app remains a local demo until Supabase credentials, storage policies, authentication screens, signed URL handling, audit instrumentation and deployment configuration are added. Never enter identifiable patient information into the demo build.
