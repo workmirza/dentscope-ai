@@ -197,3 +197,28 @@ drop policy if exists audit_select_admin on public.audit_events;
 create policy audit_select_admin on public.audit_events for select to authenticated using (public.has_org_role(organization_id,array['owner','admin']));
 drop policy if exists audit_insert_member on public.audit_events;
 create policy audit_insert_member on public.audit_events for insert to authenticated with check (public.is_org_member(organization_id) and (actor_id is null or actor_id=auth.uid()));
+
+-- Enforce tenant-consistent foreign keys: a record in one practice cannot point
+-- to a patient, encounter, or image belonging to another practice.
+alter table public.patients add constraint patients_org_id_id_unique unique (organization_id,id);
+alter table public.encounters add constraint encounters_org_id_id_unique unique (organization_id,id);
+alter table public.imaging_studies add constraint imaging_org_id_id_unique unique (organization_id,id);
+alter table public.encounters add constraint encounters_patient_same_org_fk
+  foreign key (organization_id,patient_id) references public.patients(organization_id,id);
+alter table public.imaging_studies add constraint imaging_encounter_same_org_fk
+  foreign key (organization_id,encounter_id) references public.encounters(organization_id,id);
+alter table public.image_annotations add constraint annotations_study_same_org_fk
+  foreign key (organization_id,imaging_study_id) references public.imaging_studies(organization_id,id);
+alter table public.clinical_notes add constraint notes_encounter_same_org_fk
+  foreign key (organization_id,encounter_id) references public.encounters(organization_id,id);
+
+-- Signed notes are immutable in this first schema. Corrections should be added
+-- as a new amendment record after the amendment workflow is implemented.
+drop policy if exists notes_update_author on public.clinical_notes;
+create policy notes_update_author on public.clinical_notes for update to authenticated
+  using (public.has_org_role(organization_id,array['owner','admin','dentist','hygienist']) and status <> 'signed')
+  with check (public.is_org_member(organization_id) and status <> 'signed' and signed_by is null);
+drop policy if exists notes_insert_author on public.clinical_notes;
+create policy notes_insert_author on public.clinical_notes for insert to authenticated
+  with check (public.has_org_role(organization_id,array['owner','admin','dentist','hygienist'])
+    and author_id=auth.uid() and status='draft' and signed_by is null and signed_at is null);
