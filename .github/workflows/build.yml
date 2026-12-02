@@ -1,4 +1,4 @@
-name: DentScope 0.3 build verification
+name: DentScope build and Vercel ZIP
 on:
   pull_request:
     branches: [main]
@@ -15,3 +15,14 @@ jobs:
           node-version: 22
       - run: npm install
       - run: npm run build
+      - name: Package project for Vercel Drop
+        run: |
+          zip -r dentscope-vercel-drop.zip . \
+            -x ".git/*" "node_modules/*" ".next/*" ".vercel/*" "*.log" "dentscope-vercel-drop.zip"
+      - name: Upload Vercel ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: dentscope-vercel-drop
+          path: dentscope-vercel-drop.zip
+          if-no-files-found: error
+          retention-days: 7
