@@ -9,7 +9,7 @@ import {
   Mic, MoreHorizontal, PanelLeft, Pause, Play, Plus, Search, Settings, Shield,
   ShieldCheck, SlidersHorizontal, Sparkles, Square, Stethoscope, Upload,
   UserRound, Users, Volume2, X, ZoomIn, ZoomOut, RotateCcw, ScanLine, Eye,
-  MessageSquareText, ChartNoAxesCombined, ChevronUp, ExternalLink
+  MessageSquareText, Activity, ChevronUp, ExternalLink
 } from "lucide-react";
 
 type Section = "overview" | "patients" | "encounter" | "imaging" | "notes" | "patient-view" | "dataset" | "practice";
@@ -242,8 +242,7 @@ export default function WorkspacePage(){
       </section>
       <section className="surfaceCard"><div className="overline">IMAGE CONTEXT</div><h3>Study details</h3><Detail label="Study type" value="Bitewing · Synthetic demo"/><Detail label="Patient" value={currentPatient.id}/><Detail label="View" value="Posterior bitewing"/><Detail label="Source image" value={isSampleImage?"Illustrative SVG":"Local upload"}/></section>
      </aside></div>
-    <input id="dentscope-original-file" ref={fileRef} type="file" accept="image/png,image/jpeg,image/webp" hidden onChange={e=>addImage(e.target.files?.[0])}/>
-   </div>}
+    </div>}
 
    {section==="notes"&&<div className="screen"><div className="screenHeader"><div><div className="overline">CLINICAL DOCUMENTATION</div><h1>Encounter note</h1><p>Structured draft, source-aware review and provider sign-off workflow.</p></div><div className="headerActions"><span className={noteApproved?"signedState":"draftState"}>{noteApproved?"● Demo approved":"● Unsigned draft"}</span><button className="buttonSecondary" onClick={exportNote}><Download size={14}/> Export draft</button></div></div>
     <div className="noteWorkspace"><section className="surfaceCard noteEditor"><div className="surfaceHead"><div><div className="overline">ENCOUNTER · EN-24031</div><h2>{currentPatient.name}</h2></div><span className="pillDemo">SYNTHETIC DEMO</span></div>
@@ -405,7 +404,7 @@ export default function WorkspacePage(){
     <section className="surfaceCard"><div className="surfaceHead"><div><h2>Evaluation dataset</h2><p>Image files are held only in this browser session.</p></div><button className="buttonSubtle" onClick={()=>setDatasetFiles([])}>Clear batch</button></div>
      {datasetFiles.length?<div className="datasetTable">{datasetFiles.map(f=><div className="datasetRow" key={f.id}><FileImage size={16}/><span><b>{f.name}</b><small>{(f.size/1024).toFixed(0)} KB</small></span><em>{f.status}</em></div>)}</div>:<div className="emptyState"><FolderOpen size={26}/><b>No images in this test batch</b><span>Import up to 100 de-identified images for the initial evaluation workflow.</span><button className="buttonSecondary" onClick={()=>datasetRef.current?.click()}>Choose images</button></div>}
     </section>
-    <div className="threeFeatures"><Feature icon={<CheckCircle2/>} title="Reference labels" text="Dentist-reviewed annotations are required before accuracy metrics can be calculated."/><Feature icon={<ChartNoAxesCombined/>} title="Model evaluation" text="Track sensitivity, specificity, precision, recall and performance by image type."/><Feature icon={<ShieldCheck/>} title="Data separation" text="Keep training, tuning and held-out patient-level test sets separate."/></div>
+    <div className="threeFeatures"><Feature icon={<CheckCircle2/>} title="Reference labels" text="Dentist-reviewed annotations are required before accuracy metrics can be calculated."/><Feature icon={<Activity/>} title="Model evaluation" text="Track sensitivity, specificity, precision, recall and performance by image type."/><Feature icon={<ShieldCheck/>} title="Data separation" text="Keep training, tuning and held-out patient-level test sets separate."/></div>
     <input ref={datasetRef} type="file" accept="image/png,image/jpeg,image/webp" multiple hidden onChange={e=>addDatasetFiles(e.target.files)}/>
    </div>}
 
