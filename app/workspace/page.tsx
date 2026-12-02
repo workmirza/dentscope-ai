@@ -2,14 +2,12 @@
 
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
-  Activity, ArrowDownRight, ArrowLeft, ArrowRight, AudioLines, Bell, BookOpen,
-  Check, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, CircleHelp,
-  ClipboardCheck, Clock3, Download, FileAudio, FileCheck2, FileImage, FileText,
-  Filter, FolderOpen, Headphones, ImagePlus, LayoutDashboard, LockKeyhole,
-  Mic, MoreHorizontal, PanelLeft, Pause, Play, Plus, Search, Settings, Shield,
-  ShieldCheck, SlidersHorizontal, Sparkles, Square, Stethoscope, Upload,
-  UserRound, Users, Volume2, X, ZoomIn, ZoomOut, RotateCcw, ScanLine, Eye,
-  MessageCircle, ChevronUp, ExternalLink
+  Activity, ArrowLeft, ArrowRight, AudioLines, Bell, BookOpen, Check,
+  CheckCircle2, ChevronDown, ChevronRight, CircleHelp, ClipboardCheck, Clock3,
+  Download, FileCheck2, FileImage, FileText, Filter, FolderOpen, ImagePlus,
+  LayoutDashboard, LockKeyhole, Mic, MessageCircle, MoreHorizontal, Play, Plus,
+  Search, Settings, Shield, ShieldCheck, SlidersHorizontal, Sparkles, Square,
+  Stethoscope, Upload, UserRound, Users, X, ZoomIn, ZoomOut, RotateCcw, ScanLine, Eye
 } from "lucide-react";
 
 type Section = "overview" | "patients" | "encounter" | "imaging" | "notes" | "patient-view" | "patient-brief" | "dataset" | "practice";
