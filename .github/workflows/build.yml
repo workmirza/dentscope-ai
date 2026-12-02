@@ -1,4 +1,4 @@
-name: DentScope build and Vercel ZIP
+name: DentScope 0.3 verification and Vercel Drop package
 on:
   pull_request:
     branches: [main]
