@@ -9,7 +9,7 @@ import {
   Mic, MoreHorizontal, PanelLeft, Pause, Play, Plus, Search, Settings, Shield,
   ShieldCheck, SlidersHorizontal, Sparkles, Square, Stethoscope, Upload,
   UserRound, Users, Volume2, X, ZoomIn, ZoomOut, RotateCcw, ScanLine, Eye,
-  MessageSquareText, ChevronUp, ExternalLink
+  MessageCircle, ChevronUp, ExternalLink
 } from "lucide-react";
 
 type Section = "overview" | "patients" | "encounter" | "imaging" | "notes" | "patient-view" | "patient-brief" | "dataset" | "practice";
@@ -172,7 +172,7 @@ export default function WorkspacePage(){
    {nav("encounter","Encounter room",AudioLines)}
    {nav("imaging","Imaging review",ScanLine)}
    {nav("notes","Clinical notes",FileText)}
-   {nav("patient-brief","Patient explanation",MessageSquareText)}
+   {nav("patient-brief","Patient explanation",MessageCircle)}
    <div className="navGroup navGap">EVALUATION</div>
    {nav("dataset","Dataset lab",FolderOpen)}
    <div className="navGroup navGap">ADMINISTRATION</div>
